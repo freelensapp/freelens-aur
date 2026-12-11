@@ -98,10 +98,10 @@ lint:
     # instead, and biome-migrate.yaml migrates biome.jsonc on its branch.
     - biome@2.6.8! # datasource=npm depName=@biomejs/biome
     - git-diff-check
-    - hadolint@2.15.1
-    - shellcheck@0.11.0
-    - shfmt@3.14.1
-    - trufflehog@3.100.0
+    - hadolint@2.16.1
+    - shellcheck@0.12.0
+    - shfmt@3.15.0
+    - trufflehog@3.100.1
     - yamllint@1.38.0
   disabled:
     - checkov
