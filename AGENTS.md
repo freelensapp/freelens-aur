@@ -79,7 +79,9 @@ workflow.
   - `actionlint`, `trufflehog`, `git-diff-check` — workflows, secrets,
     whitespace. actionlint is downloaded from the maintained fork
     `kjanat/actionlint`, which continues the releases of
-    `rhysd/actionlint` after 1.7.12.
+    `rhysd/actionlint` after 1.7.12. Its command is overridden with
+    `-shellcheck=`, so it does not run shellcheck on the `run:` scripts of
+    the workflows.
 
 ## Security
 

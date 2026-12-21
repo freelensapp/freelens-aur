@@ -36,6 +36,15 @@ downloads:
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
   definitions:
+    # An empty -shellcheck= stops actionlint from running shellcheck on the
+    # run: scripts of the workflows; it would otherwise take whichever
+    # shellcheck the PATH of the linter happens to hold.
+    - name: actionlint
+      commands:
+        - name: lint
+          output: actionlint
+          run: actionlint -shellcheck= -format "{{json .}}" ${target}
+          success_codes: [0, 1]
     # shfmt ignores .editorconfig when it is given any formatting flag, and
     # the plugin passes `-s`, so it would indent with tabs regardless of
     # indent_style. Run it without flags; `simplify = true` in .editorconfig
