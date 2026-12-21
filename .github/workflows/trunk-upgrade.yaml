@@ -105,7 +105,8 @@ jobs:
               --head automated/trunk-upgrade \
               --title "Automated trunk upgrade $(cat .github/pr_title.log)" \
               --body-file .github/pr_body.log \
-              --label automated
+              --label automated \
+              --label trunk
           else
             gh pr edit automated/trunk-upgrade \
               --title "Automated trunk upgrade $(cat .github/pr_title.log)" \
