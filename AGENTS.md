@@ -41,7 +41,9 @@ workflow.
   - `claude-task.yaml` — On-demand Claude Code task via
     `workflow_dispatch`.
   - `trunk-check.yaml` / `trunk-upgrade.yaml` — Linting and
-    auto-upgrades via Trunk.
+    auto-upgrades via Trunk. `trunk-upgrade.yaml` also runs
+    `trunk check --all --fix` after an upgrade, so the autofixes of the new
+    linter versions go into the same pull request.
   - `biome-migrate.yaml` — On a Renovate pull request that changes
     `.trunk/trunk.yaml` or `biome.jsonc`, runs `biome migrate` for the Biome
     version pinned in `.trunk/trunk.yaml`, then `biome format` with the same
